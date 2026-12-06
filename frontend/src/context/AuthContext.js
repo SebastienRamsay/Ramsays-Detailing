@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, {
+import {
   createContext,
   useCallback,
   useEffect,
@@ -24,7 +24,7 @@ function AuthContextProvider(props) {
   const connectStripeAccount = async () => {
     try {
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/api/stripe/connectStripeAccount",
+        "https://rdbackend.ramsaysdetailing.ca/api/stripe/connectStripeAccount",
         {},
         {
           credentials: "include",
@@ -50,7 +50,7 @@ function AuthContextProvider(props) {
   const deleteStripeAccount = async () => {
     try {
       const response = await axios.delete(
-        "https://ramsaysdetailing.ca:4000/api/stripe/deleteStripeAccount",
+        "https://rdbackend.ramsaysdetailing.ca/api/stripe/deleteStripeAccount",
         {},
         {
           credentials: "include",
@@ -76,7 +76,7 @@ function AuthContextProvider(props) {
 
     try {
       const response = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/user/employee/info",
+        "https://rdbackend.ramsaysdetailing.ca/api/user/employee/info",
         {
           location,
           services,
@@ -107,7 +107,7 @@ function AuthContextProvider(props) {
 
     try {
       const response = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/user/employee/info/request",
+        "https://rdbackend.ramsaysdetailing.ca/api/user/employee/info/request",
         {
           location: address,
           services: availableServices,
@@ -132,7 +132,7 @@ function AuthContextProvider(props) {
   async function getUserInfo() {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/user/info",
+        "https://rdbackend.ramsaysdetailing.ca/api/user/info",
         {},
         {
           credentials: "include",
@@ -156,7 +156,7 @@ function AuthContextProvider(props) {
   async function getAllUserInfo() {
     try {
       const userResponse = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/user/admin/info",
+        "https://rdbackend.ramsaysdetailing.ca/api/user/admin/info",
         {
           credentials: "include",
           headers: {
@@ -179,7 +179,7 @@ function AuthContextProvider(props) {
   const getLoggedIn = useCallback(async () => {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/LoggedIn",
+        "https://rdbackend.ramsaysdetailing.ca/LoggedIn",
         {},
         {
           credentials: "include",
@@ -261,3 +261,4 @@ function AuthContextProvider(props) {
 export default AuthContext;
 
 export { AuthContextProvider };
+

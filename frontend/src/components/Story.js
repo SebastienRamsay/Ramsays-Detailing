@@ -40,7 +40,7 @@ const Story = () => {
         </div>
         <span className="object-scale-down">
           <img
-            src="https://ramsaysdetailing.ca:4000/images/wipedown.png"
+            src="https://rdbackend.ramsaysdetailing.ca/images/wipedown.png"
             alt="wipedown"
             className=""
           />

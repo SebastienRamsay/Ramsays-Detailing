@@ -1,9 +1,9 @@
-import React, { useContext } from "react";
-import PopupContext from "../context/PopupContext";
-import BookingsContext from "../context/BookingsContext";
-import { DateTime } from "luxon";
-import ReScheduleDateTimePicker from "./ReScheduleDateTimePicker";
 import axios from "axios";
+import { DateTime } from "luxon";
+import { useContext } from "react";
+import BookingsContext from "../context/BookingsContext";
+import PopupContext from "../context/PopupContext";
+import ReScheduleDateTimePicker from "./ReScheduleDateTimePicker";
 
 const ReScheduleBookingPopup = () => {
   const {
@@ -25,7 +25,7 @@ const ReScheduleBookingPopup = () => {
       (bookingToReSchedule.employeeEventId !== "none")
     ) {
       await axios.delete(
-        "https://ramsaysdetailing.ca:4000/calendar/cancel",
+        "https://rdbackend.ramsaysdetailing.ca/calendar/cancel",
         {
           data: {
             employeeEventId: bookingToReSchedule.employeeEventId,

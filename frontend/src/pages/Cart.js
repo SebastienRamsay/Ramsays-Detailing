@@ -9,7 +9,7 @@ import CartContext from "../context/CartContext";
 const { DateTime } = require("luxon");
 
 const Cart = () => {
-  const imageDirectory = "https://ramsaysdetailing.ca:4000/images/";
+  const imageDirectory = "https://rdbackend.ramsaysdetailing.ca/images/";
   const stripePromise = loadStripe(
     "pk_test_51NKxGTDXNQXcJQtnMzzJXLcE04Xi9B5eRt2koClKaWBUjJ7PZk9izcjtbkL57emaTo8GQBmHSOwwmTuqqp2pmsxX00Vhvkda9F"
   );
@@ -121,7 +121,7 @@ const Cart = () => {
 
     try {
       const preBookingResponse = await axios.post(
-        "https://ramsaysdetailing.ca:4000/api/bookings/pre",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/pre",
         {
           cart,
           selectedDateTime: cart.selectedDateTime,
@@ -161,7 +161,7 @@ const Cart = () => {
 
       // Initiate Stripe Checkout session and get the session ID
       const sessionResponse = await axios.post(
-        "https://ramsaysdetailing.ca:4000/api/stripe/createCheckoutSession",
+        "https://rdbackend.ramsaysdetailing.ca/api/stripe/createCheckoutSession",
         {
           items,
           cart,
@@ -220,7 +220,7 @@ const Cart = () => {
 
       try {
         const response = await fetch(
-          `https://ramsaysdetailing.ca:4000/places/autocomplete?input=${encodeURIComponent(
+          `https://rdbackend.ramsaysdetailing.ca/places/autocomplete?input=${encodeURIComponent(
             inputAddress
           )}`,
           {

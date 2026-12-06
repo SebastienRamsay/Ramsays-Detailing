@@ -1,6 +1,6 @@
 import { loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import EmployeeRatingPopup from "../components/EmployeeRatingPopup";
@@ -46,7 +46,7 @@ const Bookings = () => {
   const [showBookings, setShowBookings] = useState(false);
   const [showClaimedBookings, setShowClaimedBookings] = useState(false);
   console.log(bookings);
-  const imageDirectory = "https://ramsaysdetailing.ca:4000/images/";
+  const imageDirectory = "https://rdbackend.ramsaysdetailing.ca/images/";
 
   const hasRunRef = useRef(false);
 
@@ -96,10 +96,10 @@ const Bookings = () => {
     console.log(pic, claimedBooking);
     try {
       const response = await axios.delete(
-        "https://ramsaysdetailing.ca:4000/upload/before?imageName=" +
-          pic +
-          "&bookingID=" +
-          claimedBooking._id,
+        "https://rdbackend.ramsaysdetailing.ca/upload/before?imageName=" +
+        pic +
+        "&bookingID=" +
+        claimedBooking._id,
         {
           withCredentials: true, // Include cookies in the request
           headers: {
@@ -129,10 +129,10 @@ const Bookings = () => {
     console.log(pic, claimedBooking);
     try {
       const response = await axios.delete(
-        "https://ramsaysdetailing.ca:4000/upload/after?imageName=" +
-          pic +
-          "&bookingID=" +
-          claimedBooking._id,
+        "https://rdbackend.ramsaysdetailing.ca/upload/after?imageName=" +
+        pic +
+        "&bookingID=" +
+        claimedBooking._id,
         {
           withCredentials: true, // Include cookies in the request
         }
@@ -168,7 +168,7 @@ const Bookings = () => {
 
     try {
       const response = await axios.post(
-        `https://ramsaysdetailing.ca:4000/upload/before?bookingID=${claimedBooking._id}`,
+        `https://rdbackend.ramsaysdetailing.ca/upload/before?bookingID=${claimedBooking._id}`,
         formData,
         {
           withCredentials: true, // Include cookies in the request
@@ -214,8 +214,8 @@ const Bookings = () => {
       });
     try {
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/upload/after?bookingID=" +
-          claimedBooking._id,
+        "https://rdbackend.ramsaysdetailing.ca/upload/after?bookingID=" +
+        claimedBooking._id,
         formData,
         {
           withCredentials: true, // Include cookies in the request
@@ -261,7 +261,7 @@ const Bookings = () => {
       console.log("test");
       try {
         const sessionResponse = await axios.post(
-          "https://ramsaysdetailing.ca:4000/api/stripe/createCheckoutSession",
+          "https://rdbackend.ramsaysdetailing.ca/api/stripe/createCheckoutSession",
           {
             items,
             cart,
@@ -588,11 +588,11 @@ const Bookings = () => {
                                       (booking) =>
                                         booking._id === claimedBooking._id
                                           ? {
-                                              ...booking,
-                                              beforeImagesCollapsed:
-                                                !claimedBooking.beforeImagesCollapsed ||
-                                                false,
-                                            }
+                                            ...booking,
+                                            beforeImagesCollapsed:
+                                              !claimedBooking.beforeImagesCollapsed ||
+                                              false,
+                                          }
                                           : booking
                                     ),
                                 }));
@@ -622,7 +622,7 @@ const Bookings = () => {
                                         </button>
                                         <img
                                           src={
-                                            "https://ramsaysdetailing.ca:4000/images/" +
+                                            "https://rdbackend.ramsaysdetailing.ca/images/" +
                                             claimedBooking._id +
                                             "/" +
                                             pic
@@ -669,11 +669,11 @@ const Bookings = () => {
                                       (booking) =>
                                         booking._id === claimedBooking._id
                                           ? {
-                                              ...booking,
-                                              afterImagesCollapsed:
-                                                !claimedBooking.afterImagesCollapsed ||
-                                                false,
-                                            }
+                                            ...booking,
+                                            afterImagesCollapsed:
+                                              !claimedBooking.afterImagesCollapsed ||
+                                              false,
+                                          }
                                           : booking
                                     ),
                                 }));
@@ -703,7 +703,7 @@ const Bookings = () => {
                                         </button>
                                         <img
                                           src={
-                                            "https://ramsaysdetailing.ca:4000/images/" +
+                                            "https://rdbackend.ramsaysdetailing.ca/images/" +
                                             claimedBooking._id +
                                             "/" +
                                             pic
@@ -829,11 +829,11 @@ const Bookings = () => {
                                   prevBookings.completeBookings.map((booking) =>
                                     booking._id === completeBooking._id
                                       ? {
-                                          ...booking,
-                                          beforeImagesCollapsed:
-                                            !completeBooking.beforeImagesCollapsed ||
-                                            false,
-                                        }
+                                        ...booking,
+                                        beforeImagesCollapsed:
+                                          !completeBooking.beforeImagesCollapsed ||
+                                          false,
+                                      }
                                       : booking
                                   ),
                               }));
@@ -852,7 +852,7 @@ const Bookings = () => {
                                     <div key={index} className="relative">
                                       <img
                                         src={
-                                          "https://ramsaysdetailing.ca:4000/images/" +
+                                          "https://rdbackend.ramsaysdetailing.ca/images/" +
                                           completeBooking._id +
                                           "/" +
                                           pic
@@ -876,11 +876,11 @@ const Bookings = () => {
                                   prevBookings.completeBookings.map((booking) =>
                                     booking._id === completeBooking._id
                                       ? {
-                                          ...booking,
-                                          afterImagesCollapsed:
-                                            !completeBooking.afterImagesCollapsed ||
-                                            false,
-                                        }
+                                        ...booking,
+                                        afterImagesCollapsed:
+                                          !completeBooking.afterImagesCollapsed ||
+                                          false,
+                                      }
                                       : booking
                                   ),
                               }));
@@ -899,7 +899,7 @@ const Bookings = () => {
                                     <div key={index} className="relative">
                                       <img
                                         src={
-                                          "https://ramsaysdetailing.ca:4000/images/" +
+                                          "https://rdbackend.ramsaysdetailing.ca/images/" +
                                           completeBooking._id +
                                           "/" +
                                           pic
@@ -1030,11 +1030,11 @@ const Bookings = () => {
                                       (booking) =>
                                         booking._id === confirmedBooking._id
                                           ? {
-                                              ...booking,
-                                              beforeImagesCollapsed:
-                                                !confirmedBooking.beforeImagesCollapsed ||
-                                                false,
-                                            }
+                                            ...booking,
+                                            beforeImagesCollapsed:
+                                              !confirmedBooking.beforeImagesCollapsed ||
+                                              false,
+                                          }
                                           : booking
                                     ),
                                 }));
@@ -1053,7 +1053,7 @@ const Bookings = () => {
                                       <div key={index} className="relative">
                                         <img
                                           src={
-                                            "https://ramsaysdetailing.ca:4000/images/" +
+                                            "https://rdbackend.ramsaysdetailing.ca/images/" +
                                             confirmedBooking._id +
                                             "/" +
                                             pic
@@ -1078,11 +1078,11 @@ const Bookings = () => {
                                       (booking) =>
                                         booking._id === confirmedBooking._id
                                           ? {
-                                              ...booking,
-                                              afterImagesCollapsed:
-                                                !confirmedBooking.afterImagesCollapsed ||
-                                                false,
-                                            }
+                                            ...booking,
+                                            afterImagesCollapsed:
+                                              !confirmedBooking.afterImagesCollapsed ||
+                                              false,
+                                          }
                                           : booking
                                     ),
                                 }));
@@ -1101,7 +1101,7 @@ const Bookings = () => {
                                       <div key={index} className="relative">
                                         <img
                                           src={
-                                            "https://ramsaysdetailing.ca:4000/images/" +
+                                            "https://rdbackend.ramsaysdetailing.ca/images/" +
                                             confirmedBooking._id +
                                             "/" +
                                             pic
@@ -1183,10 +1183,10 @@ const Bookings = () => {
                   </h1>
                   <h1>Location: {booking.location}</h1>
                   {booking.userEventId === "none" &&
-                  booking.status !== "Un-Paid" &&
-                  booking.payment_intent &&
-                  booking.status !== "Confirmed" &&
-                  booking.status !== "Complete" ? (
+                    booking.status !== "Un-Paid" &&
+                    booking.payment_intent &&
+                    booking.status !== "Confirmed" &&
+                    booking.status !== "Complete" ? (
                     <button
                       className="button mt-3 bg-green-700 transition-all duration-300 hover:bg-green-800"
                       onClick={async () => {
@@ -1204,10 +1204,10 @@ const Bookings = () => {
                           prevBookings.map((b) =>
                             b._id === booking._id
                               ? {
-                                  ...b,
-                                  beforeImagesCollapsed:
-                                    !booking.beforeImagesCollapsed || false,
-                                }
+                                ...b,
+                                beforeImagesCollapsed:
+                                  !booking.beforeImagesCollapsed || false,
+                              }
                               : b
                           )
                         );
@@ -1223,7 +1223,7 @@ const Bookings = () => {
                             <div key={index} className="relative">
                               <img
                                 src={
-                                  "https://ramsaysdetailing.ca:4000/images/" +
+                                  "https://rdbackend.ramsaysdetailing.ca/images/" +
                                   booking._id +
                                   "/" +
                                   pic
@@ -1244,10 +1244,10 @@ const Bookings = () => {
                           prevBookings.map((b) =>
                             b._id === booking._id
                               ? {
-                                  ...b,
-                                  afterImagesCollapsed:
-                                    !booking.afterImagesCollapsed || false,
-                                }
+                                ...b,
+                                afterImagesCollapsed:
+                                  !booking.afterImagesCollapsed || false,
+                              }
                               : b
                           )
                         );
@@ -1262,7 +1262,7 @@ const Bookings = () => {
                           <div key={index} className="relative">
                             <img
                               src={
-                                "https://ramsaysdetailing.ca:4000/images/" +
+                                "https://rdbackend.ramsaysdetailing.ca/images/" +
                                 booking._id +
                                 "/" +
                                 pic
@@ -1276,8 +1276,8 @@ const Bookings = () => {
                     )}
                   </div>
                   {booking.userEventId !== "none" &&
-                  booking.status !== "Un-Paid" &&
-                  booking.payment_intent ? (
+                    booking.status !== "Un-Paid" &&
+                    booking.payment_intent ? (
                     <button
                       className="button mt-3 bg-red-700 transition-all duration-300 hover:bg-red-800"
                       onClick={async () => {
@@ -1298,7 +1298,7 @@ const Bookings = () => {
                     </button>
                   ) : null}
                   {booking.status !== "Confirmed" &&
-                  booking.status !== "Complete" ? (
+                    booking.status !== "Complete" ? (
                     <>
                       <button
                         className="button mt-3 bg-ramsayBlue-0 transition-all duration-300 hover:bg-blue-800"
@@ -1318,10 +1318,10 @@ const Bookings = () => {
                     </>
                   ) : null}
                   {booking.status === "Un-Paid" ||
-                  (booking.status !== "Confirmed" &&
-                    booking.status !== "Complete" &&
-                    DateTime.fromISO(booking.date).diff(DateTime.now(), "hours")
-                      .hours > 48) ? (
+                    (booking.status !== "Confirmed" &&
+                      booking.status !== "Complete" &&
+                      DateTime.fromISO(booking.date).diff(DateTime.now(), "hours")
+                        .hours > 48) ? (
                     <>
                       <button
                         className="button mt-3 bg-red-700 transition-all duration-300 hover:bg-blue-800"

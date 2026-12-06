@@ -6,7 +6,7 @@ function LogOutBtn() {
   const { getLoggedIn } = useContext(AuthContext);
 
   async function logout() {
-    await axios.get("https://ramsaysdetailing.ca:4000/logout", {
+    await axios.get("https://rdbackend.ramsaysdetailing.ca/logout", {
       credentials: "include",
     });
     getLoggedIn();

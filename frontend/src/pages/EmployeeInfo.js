@@ -1,12 +1,12 @@
 import axios from "axios";
 import { DateTime } from "luxon";
-import { useCallback, useContext, useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import AuthContext from "../context/AuthContext";
 import ServicesContext from "../context/ServicesContext";
-import toast from "react-hot-toast";
 
 const EmployeeInfo = () => {
   const navigate = useNavigate();
@@ -28,12 +28,12 @@ const EmployeeInfo = () => {
   const [vacationTime, setVacationTime] = useState({
     startDate:
       adminInfo.vacationTime?.startDate &&
-      DateTime.fromISO(adminInfo.vacationTime.startDate).isValid
+        DateTime.fromISO(adminInfo.vacationTime.startDate).isValid
         ? DateTime.fromISO(adminInfo.vacationTime.startDate).toJSDate()
         : null,
     endDate:
       adminInfo.vacationTime?.endDate &&
-      DateTime.fromISO(adminInfo.vacationTime.endDate).isValid
+        DateTime.fromISO(adminInfo.vacationTime.endDate).isValid
         ? DateTime.fromISO(adminInfo.vacationTime.endDate).toJSDate()
         : null,
   });
@@ -181,7 +181,7 @@ const EmployeeInfo = () => {
     try {
       setScheduleError();
       const response = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/user/employee/info/schedule",
+        "https://rdbackend.ramsaysdetailing.ca/api/user/employee/info/schedule",
         {
           schedule,
           vacationTime,
@@ -227,7 +227,7 @@ const EmployeeInfo = () => {
 
     try {
       const response = await fetch(
-        `https://ramsaysdetailing.ca:4000/places/autocomplete?input=${encodeURIComponent(
+        `https://rdbackend.ramsaysdetailing.ca/places/autocomplete?input=${encodeURIComponent(
           inputAddress
         )}`,
         {

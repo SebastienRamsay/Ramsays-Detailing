@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, {
+import {
   createContext,
   useContext,
   useEffect,
@@ -19,7 +19,7 @@ function BookingsContextProvider(props) {
   async function fetchBookings() {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/bookings",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings",
         {
           withCredentials: true,
           headers: {
@@ -38,7 +38,7 @@ function BookingsContextProvider(props) {
   async function fetchAdminBookings() {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/bookings/admin/info",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/admin/info",
         {
           withCredentials: true,
           headers: {
@@ -57,7 +57,7 @@ function BookingsContextProvider(props) {
   async function fetchEmployeeBookings() {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/bookings/employee",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/employee",
         {
           withCredentials: true,
           headers: {
@@ -84,7 +84,7 @@ function BookingsContextProvider(props) {
 
   const claimBooking = async (booking) => {
     const idResponse = await axios.patch(
-      "https://ramsaysdetailing.ca:4000/api/bookings/claimBooking",
+      "https://rdbackend.ramsaysdetailing.ca/api/bookings/claimBooking",
       {
         bookingId: booking._id,
       },
@@ -118,7 +118,7 @@ function BookingsContextProvider(props) {
       await removeBookingFromEmployeeCalendar(booking);
     }
     const idResponse = await axios.patch(
-      "https://ramsaysdetailing.ca:4000/api/bookings/unClaimBooking",
+      "https://rdbackend.ramsaysdetailing.ca/api/bookings/unClaimBooking",
       {
         bookingId: booking._id,
       },
@@ -156,7 +156,7 @@ function BookingsContextProvider(props) {
       return;
     }
     const bookingCompleteResponse = await axios.post(
-      "https://ramsaysdetailing.ca:4000/api/bookings/markBookingComplete",
+      "https://rdbackend.ramsaysdetailing.ca/api/bookings/markBookingComplete",
       {
         bookingId: booking._id,
       },
@@ -190,7 +190,7 @@ function BookingsContextProvider(props) {
     //   return;
     // }
     const bookingCompleteResponse = await axios.post(
-      "https://ramsaysdetailing.ca:4000/api/stripe/payoutEmployee",
+      "https://rdbackend.ramsaysdetailing.ca/api/stripe/payoutEmployee",
       {
         bookingId: booking._id,
         comment: booking.comment,
@@ -238,7 +238,7 @@ function BookingsContextProvider(props) {
     try {
       console.log(booking._id);
       const refundResponse = await axios.delete(
-        "https://ramsaysdetailing.ca:4000/api/stripe/refundCheckoutSession",
+        "https://rdbackend.ramsaysdetailing.ca/api/stripe/refundCheckoutSession",
         {
           data: { _id: booking._id }, // Pass data as the second argument
           withCredentials: true, // Include cookies in the request
@@ -254,7 +254,7 @@ function BookingsContextProvider(props) {
           (booking.employeeEventId !== "none")
         ) {
           const calendarResponse = await axios.delete(
-            "https://ramsaysdetailing.ca:4000/calendar/cancel",
+            "https://rdbackend.ramsaysdetailing.ca/calendar/cancel",
             {
               data: {
                 employeeEventId: booking.employeeEventId,
@@ -308,7 +308,7 @@ function BookingsContextProvider(props) {
 
   async function addBookingToUserCalendar(booking) {
     const calendarResponse = await axios.post(
-      "https://ramsaysdetailing.ca:4000/calendar",
+      "https://rdbackend.ramsaysdetailing.ca/calendar",
       {
         cart: booking.cart,
         selectedDateTime: booking.date,
@@ -329,7 +329,7 @@ function BookingsContextProvider(props) {
     if (calendarResponse.status === 200) {
       toast.success("Booking Added To Calendar");
       const idResponse = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/bookings/setUserEventID",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/setUserEventID",
         {
           userEventId: calendarData,
           bookingId: booking._id,
@@ -357,7 +357,7 @@ function BookingsContextProvider(props) {
   async function removeBookingFromUserCalendar(booking) {
     console.log(booking.userEventId);
     const calendarResponse = await axios.delete(
-      "https://ramsaysdetailing.ca:4000/calendar",
+      "https://rdbackend.ramsaysdetailing.ca/calendar",
       {
         params: {
           eventId: booking.userEventId,
@@ -372,7 +372,7 @@ function BookingsContextProvider(props) {
     if (calendarResponse.status === 200) {
       toast.success("Booking Removed from Calendar");
       const idResponse = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/bookings/setUserEventID",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/setUserEventID",
         {
           userEventId: "none",
           bookingId: booking._id,
@@ -400,7 +400,7 @@ function BookingsContextProvider(props) {
   async function removeBookingFromEmployeeCalendar(booking) {
     console.log(booking.userEventId);
     const calendarResponse = await axios.delete(
-      "https://ramsaysdetailing.ca:4000/calendar",
+      "https://rdbackend.ramsaysdetailing.ca/calendar",
       {
         params: {
           eventId: booking.employeeEventId,
@@ -418,7 +418,7 @@ function BookingsContextProvider(props) {
     if (calendarResponse.status === 200) {
       toast.success("Booking Removed From Calendar");
       const idResponse = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/bookings/setEmployeeEventID",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/setEmployeeEventID",
         {
           employeeEventId: "none",
           bookingId: booking._id,
@@ -448,7 +448,7 @@ function BookingsContextProvider(props) {
 
   async function addBookingToEmployeeCalendar(booking) {
     const calendarResponse = await axios.post(
-      "https://ramsaysdetailing.ca:4000/calendar",
+      "https://rdbackend.ramsaysdetailing.ca/calendar",
       {
         cart: booking.cart,
         selectedDateTime: booking.date,
@@ -467,7 +467,7 @@ function BookingsContextProvider(props) {
     if (calendarResponse.status === 200) {
       toast.success("Booking Added To Calendar");
       const idResponse = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/bookings/setEmployeeEventID",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/setEmployeeEventID",
         {
           employeeEventId: calendarData,
           bookingId: booking._id,
@@ -498,7 +498,7 @@ function BookingsContextProvider(props) {
   async function rescheduleBooking(booking, dateTime) {
     try {
       const response = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/bookings/reScheduleBooking",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/reScheduleBooking",
         {
           dateTime,
           bookingId: booking._id,
@@ -560,3 +560,4 @@ function BookingsContextProvider(props) {
 export default BookingsContext;
 
 export { BookingsContextProvider };
+

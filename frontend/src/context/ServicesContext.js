@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 const ServicesContext = createContext();
@@ -10,7 +10,7 @@ function ServicesContextProvider(props) {
   async function getServices() {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/services",
+        "https://rdbackend.ramsaysdetailing.ca/api/services",
         {
           withCredentials: true,
         }
@@ -24,7 +24,7 @@ function ServicesContextProvider(props) {
   async function updateService(service) {
     try {
       const response = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/admin/services",
+        "https://rdbackend.ramsaysdetailing.ca/api/admin/services",
         {
           service,
         },
@@ -56,7 +56,7 @@ function ServicesContextProvider(props) {
   async function newService(service) {
     try {
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/api/admin/services",
+        "https://rdbackend.ramsaysdetailing.ca/api/admin/services",
         {
           service,
         },
@@ -83,7 +83,7 @@ function ServicesContextProvider(props) {
   async function deleteService(serviceID) {
     try {
       const response = await axios.delete(
-        `https://ramsaysdetailing.ca:4000/api/admin/services/${serviceID}`,
+        `https://rdbackend.ramsaysdetailing.ca/api/admin/services/${serviceID}`,
         {
           credentials: "include",
           headers: {
@@ -127,3 +127,4 @@ function ServicesContextProvider(props) {
 export default ServicesContext;
 
 export { ServicesContextProvider };
+

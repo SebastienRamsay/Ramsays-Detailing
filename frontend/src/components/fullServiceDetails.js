@@ -1,20 +1,20 @@
 import { faArrowLeft, faPencilAlt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { useContext, useEffect, useState } from "react";
+import axios from "axios";
+import { useContext, useEffect, useState } from "react";
 import "react-datepicker/dist/react-datepicker.css";
+import toast from "react-hot-toast";
+import { MdDeleteForever } from "react-icons/md";
 import { Link, useNavigate } from "react-router-dom";
 import AuthContext from "../context/AuthContext";
 import CartContext from "../context/CartContext";
-import GoogleButton from "./googleButton";
-import ServicesContext from "../context/ServicesContext";
-import { MdDeleteForever } from "react-icons/md";
-import axios from "axios";
-import toast from "react-hot-toast";
-import DeleteServicePopup from "./DeleteServicePopup";
 import PopupContext from "../context/PopupContext";
+import ServicesContext from "../context/ServicesContext";
+import DeleteServicePopup from "./DeleteServicePopup";
+import GoogleButton from "./googleButton";
 
 const FullServiceDetails = ({ tempService }) => {
-  const imageDirectory = "https://ramsaysdetailing.ca:4000/images/";
+  const imageDirectory = "https://rdbackend.ramsaysdetailing.ca/images/";
   const { setDeleteServicePopupOpen, setServiceToDelete } =
     useContext(PopupContext);
   const navigate = useNavigate();
@@ -22,10 +22,10 @@ const FullServiceDetails = ({ tempService }) => {
     tempService?.localImageName
       ? tempService
       : {
-          newService: true,
-          title: "",
-          description: "",
-        }
+        newService: true,
+        title: "",
+        description: "",
+      }
   );
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -207,7 +207,7 @@ const FullServiceDetails = ({ tempService }) => {
       formData.append("image", imageToUpload);
 
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/upload/service",
+        "https://rdbackend.ramsaysdetailing.ca/upload/service",
         formData, // Use the FormData directly as the data
         {
           withCredentials: true, // Use withCredentials instead of credentials
@@ -370,9 +370,8 @@ const FullServiceDetails = ({ tempService }) => {
       )}
 
       <div
-        className={`flex gap-10  ${
-          editMode ? "flex-col" : "flex-col sm:flex-row"
-        }`}
+        className={`flex gap-10  ${editMode ? "flex-col" : "flex-col sm:flex-row"
+          }`}
       >
         {!editMode ? (
           <div className="mx-10 mt-16">
@@ -832,20 +831,20 @@ const FullServiceDetails = ({ tempService }) => {
                                       temp.questions[q].answers[
                                         a
                                       ].additionalQuestions = [
-                                        {
-                                          question: "",
-                                          description: "",
-                                          answers: [
-                                            {
-                                              answer: "",
-                                              timeToComplete: 0,
-                                              costIncrease: 0,
-                                              _id: 0,
-                                            },
-                                          ],
-                                          _id: 0,
-                                        },
-                                      ];
+                                          {
+                                            question: "",
+                                            description: "",
+                                            answers: [
+                                              {
+                                                answer: "",
+                                                timeToComplete: 0,
+                                                costIncrease: 0,
+                                                _id: 0,
+                                              },
+                                            ],
+                                            _id: 0,
+                                          },
+                                        ];
                                     } else {
                                       temp.questions[q].answers[
                                         a

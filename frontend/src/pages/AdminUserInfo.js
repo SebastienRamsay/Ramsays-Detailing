@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useContext, useEffect, useState, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import AuthContext from "../context/AuthContext";
 
 const AdminUserInfo = () => {
@@ -19,7 +19,7 @@ const AdminUserInfo = () => {
   const updateEmployeeStatus = async (isEmployee, user) => {
     try {
       const response = await axios.patch(
-        "https://ramsaysdetailing.ca:4000/api/user/employee",
+        "https://rdbackend.ramsaysdetailing.ca/api/user/employee",
         {
           isEmployee,
           employeeID: user.id,
@@ -147,76 +147,76 @@ const AdminUserInfo = () => {
                     employee?.requestedLocation !== undefined) ||
                   (employee?.requestedServices?.length !== 0 &&
                     employee?.requestedServices?.length !== undefined)) && (
-                  <>
-                    {employee?.requestedDistance &&
-                      employee.requestedDistance !== undefined && (
-                        <div className="mt-5 flex gap-3">
-                          <h2>Requested Distance:</h2>
-                          <h3 className="font-sans">
-                            {employee.requestedDistance + " "}KM
-                          </h3>
-                        </div>
-                      )}
-
-                    {employee?.requestedLocation &&
-                      employee.requestedLocation !== undefined && (
-                        <div className=" flex gap-3">
-                          <h2>Requested Location:</h2>
-                          <h3 className="font-sans">
-                            {employee.requestedLocation + " "}
-                          </h3>
-                        </div>
-                      )}
-                    {employee?.requestedServices &&
-                      employee.requestedServices !== undefined &&
-                      employee.requestedServices.length > 0 && (
-                        <>
-                          <h2>Requested Services:</h2>
-                          {employee.requestedServices.map((service, i) => (
-                            <h3 key={i} className="ml-5">
-                              {service}
+                    <>
+                      {employee?.requestedDistance &&
+                        employee.requestedDistance !== undefined && (
+                          <div className="mt-5 flex gap-3">
+                            <h2>Requested Distance:</h2>
+                            <h3 className="font-sans">
+                              {employee.requestedDistance + " "}KM
                             </h3>
-                          ))}
-                        </>
-                      )}
-                    <button
-                      className="button absolute bottom-3 right-10 mt-1 bg-green-700 transition-all duration-500 hover:bg-green-600"
-                      onClick={() => {
-                        updateEmployeeInfo(
-                          employee.requestedLocation,
-                          employee.requestedServices,
-                          employee.requestedDistance,
-                          employee.id
-                        );
+                          </div>
+                        )}
 
-                        // Create a copy of the adminInfo and modify the employee in the copy
-                        const temp = {
-                          ...adminInfo,
-                          employees: adminInfo.employees.map((newEmployee) => {
-                            if (employee.id === newEmployee.id) {
-                              // Create a new object with the updated properties
-                              return {
-                                ...newEmployee,
-                                requestedDistance: undefined,
-                                requestedServices: undefined,
-                                requestedLocation: undefined,
-                                distance: employee.requestedDistance,
-                                services: employee.requestedServices,
-                                location: employee.requestedLocation,
-                              };
-                            }
-                            return newEmployee; // Return unchanged employee if it's not the target employee
-                          }),
-                        };
+                      {employee?.requestedLocation &&
+                        employee.requestedLocation !== undefined && (
+                          <div className=" flex gap-3">
+                            <h2>Requested Location:</h2>
+                            <h3 className="font-sans">
+                              {employee.requestedLocation + " "}
+                            </h3>
+                          </div>
+                        )}
+                      {employee?.requestedServices &&
+                        employee.requestedServices !== undefined &&
+                        employee.requestedServices.length > 0 && (
+                          <>
+                            <h2>Requested Services:</h2>
+                            {employee.requestedServices.map((service, i) => (
+                              <h3 key={i} className="ml-5">
+                                {service}
+                              </h3>
+                            ))}
+                          </>
+                        )}
+                      <button
+                        className="button absolute bottom-3 right-10 mt-1 bg-green-700 transition-all duration-500 hover:bg-green-600"
+                        onClick={() => {
+                          updateEmployeeInfo(
+                            employee.requestedLocation,
+                            employee.requestedServices,
+                            employee.requestedDistance,
+                            employee.id
+                          );
 
-                        // Update the state with the modified adminInfo
-                        setAdminInfo(temp);
-                      }}
-                    >
-                      Accept
-                    </button>
-                  </>
-                )}
+                          // Create a copy of the adminInfo and modify the employee in the copy
+                          const temp = {
+                            ...adminInfo,
+                            employees: adminInfo.employees.map((newEmployee) => {
+                              if (employee.id === newEmployee.id) {
+                                // Create a new object with the updated properties
+                                return {
+                                  ...newEmployee,
+                                  requestedDistance: undefined,
+                                  requestedServices: undefined,
+                                  requestedLocation: undefined,
+                                  distance: employee.requestedDistance,
+                                  services: employee.requestedServices,
+                                  location: employee.requestedLocation,
+                                };
+                              }
+                              return newEmployee; // Return unchanged employee if it's not the target employee
+                            }),
+                          };
+
+                          // Update the state with the modified adminInfo
+                          setAdminInfo(temp);
+                        }}
+                      >
+                        Accept
+                      </button>
+                    </>
+                  )}
               </div>
             ))}
         </div>

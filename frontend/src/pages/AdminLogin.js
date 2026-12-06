@@ -1,4 +1,4 @@
-import { useContext, useState, useRef, useEffect } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 // import { useLogin } from "../hooks/useLogin";
 import axios from "axios";
 import AuthContext from "../context/AuthContext";
@@ -23,7 +23,7 @@ const AdminLogin = () => {
 
     try {
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/auth/admin",
+        "https://rdbackend.ramsaysdetailing.ca/auth/admin",
         {
           password,
         },

@@ -1,6 +1,6 @@
 import axios from "axios";
 import { DateTime } from "luxon";
-import React, {
+import {
   createContext,
   useCallback,
   useContext,
@@ -43,7 +43,7 @@ function CartContextProvider(props) {
   const getCart = useCallback(async () => {
     try {
       const response = await axios.get(
-        "https://ramsaysdetailing.ca:4000/api/cart",
+        "https://rdbackend.ramsaysdetailing.ca/api/cart",
         {
           withCredentials: true,
         }
@@ -77,7 +77,7 @@ function CartContextProvider(props) {
   ) {
     try {
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/api/bookings/busyTimes",
+        "https://rdbackend.ramsaysdetailing.ca/api/bookings/busyTimes",
         {
           customerLocation,
           expectedTimeToComplete,
@@ -102,7 +102,7 @@ function CartContextProvider(props) {
     async ({ customerLocation, expectedTimeToComplete, serviceNames }) => {
       try {
         const response = await axios.post(
-          "https://ramsaysdetailing.ca:4000/api/bookings/busyTimes",
+          "https://rdbackend.ramsaysdetailing.ca/api/bookings/busyTimes",
           {
             customerLocation,
             expectedTimeToComplete,
@@ -143,7 +143,7 @@ function CartContextProvider(props) {
         return;
       }
       const response = await axios.post(
-        "https://ramsaysdetailing.ca:4000/api/cart",
+        "https://rdbackend.ramsaysdetailing.ca/api/cart",
         {
           service,
         },
@@ -181,7 +181,7 @@ function CartContextProvider(props) {
     }
     try {
       const response = await axios.delete(
-        "https://ramsaysdetailing.ca:4000/api/cart",
+        "https://rdbackend.ramsaysdetailing.ca/api/cart",
         {
           withCredentials: true,
           headers: {
@@ -219,7 +219,7 @@ function CartContextProvider(props) {
     }
     try {
       const response = await axios.delete(
-        "https://ramsaysdetailing.ca:4000/api/cart/clear",
+        "https://rdbackend.ramsaysdetailing.ca/api/cart/clear",
         {
           withCredentials: true,
           headers: {
@@ -265,3 +265,4 @@ function CartContextProvider(props) {
 export default CartContext;
 
 export { CartContextProvider };
+

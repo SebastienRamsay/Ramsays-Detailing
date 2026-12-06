@@ -365,7 +365,7 @@ export default function InfoGlobe() {
           <b>World Wide Detailing</b>
         </h1>
         <p className="text-center text-xl">
-          Ramasy's Detailing plans to be a world wide buisness. <br /> We are
+          Ramsay's Detailing plans to be a world wide buisness. <br /> We are
           dedicated to providing jobs around the globe.
         </p>
         <button
